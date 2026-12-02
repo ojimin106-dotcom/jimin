@@ -141,15 +141,22 @@
       if (now - last < 120) return;
       last = now; fn();
     }
-    if (window.PointerEvent) el.addEventListener('pointerdown', go);
-    else {
-      el.addEventListener('touchstart', go, { passive: false });
-      el.addEventListener('mousedown', go);
-    }
+    // 터치 · 마우스 · 펜 모두: 먼저 오는 신호 하나만 점수로 셈
+    if (window.PointerEvent) el.addEventListener('pointerdown', function (ev) { if (ev.button > 0) return; go(ev); });
+    el.addEventListener('touchstart', go, { passive: false });
+    el.addEventListener('mousedown', function (ev) { if (ev.button > 0) return; go(ev); });
     // 위 신호가 막힌 브라우저를 위한 예비 (키보드 Enter도 여기로 옴)
     el.addEventListener('click', function (ev) { ev.preventDefault(); if (Date.now() - last > 450) { last = Date.now(); fn(); } });
   }
   holes.forEach(function (h) { bindTap(h, function () { press(h); }); });
+
+  // 컴퓨터 키보드: 숫자 1~9 = 화분 위치 (휴대폰 숫자 패드 배열과 같게 7 8 9 / 4 5 6 / 1 2 3)
+  var KEYPAD = { '7': 0, '8': 1, '9': 2, '4': 3, '5': 4, '6': 5, '1': 6, '2': 7, '3': 8 };
+  document.addEventListener('keydown', function (ev) {
+    if (!state.running || ev.repeat) return;
+    var k = ev.key; if (ev.code && /^Numpad[1-9]$/.test(ev.code)) k = ev.code.slice(-1);
+    if (KEYPAD.hasOwnProperty(k)) { ev.preventDefault(); press(holes[KEYPAD[k]]); }
+  });
 
   /* ---------- 진행 ---------- */
   function clearAll() { timers.forEach(clearTimeout); timers = []; clearInterval(tick); holes.forEach(hide); }
@@ -157,6 +164,14 @@
   function countdown() {
     audio();
     startScr.hidden = true; resultScr.hidden = true; countScr.hidden = false;
+    // 게임판 전체가 화면에 보이도록 (컴퓨터 화면이 낮을 때)
+    try {
+      var shell = document.querySelector('.game-shell'), r = board.getBoundingClientRect(), s = shell.getBoundingClientRect();
+      var hdr = document.querySelector('.site-header'), top = hdr ? hdr.getBoundingClientRect().bottom : 0;
+      var room = window.innerHeight - top - 12;
+      var want = (r.bottom - s.top <= room) ? s.top - top - 12 : r.top - top - 12; // 점수판까지 보이면 같이, 아니면 게임판 우선
+      if (s.top < top || r.bottom > window.innerHeight) window.scrollBy({ top: want, behavior: 'smooth' });
+    } catch (e) {}
     clearAll();
     state.score = 0; state.combo = 0; paint();
     timeEl.textContent = GAME_TIME; fill.style.width = '100%'; fill.classList.remove('low');
