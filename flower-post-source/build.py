@@ -618,8 +618,8 @@ def build():
 </div></section>'''
     pages.append(page('game.html', '꽃 편지 잡기 · 꽃말 우체국', 'game', body,
                       desc='30초 동안 꽃 편지를 잡고 가상 쿠폰을 받아 보세요.',
-                      head_extra='<link rel="stylesheet" href="assets/css/game.css">',
-                      scripts='<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="assets/js/game.js"></script>'))
+                      head_extra='<link rel="stylesheet" href="assets/css/game.css?v=2">',
+                      scripts='<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="assets/js/game.js?v=2"></script>'))
 
     # ---- 주문 / 결제
     popts = ''.join(f'''<div class="opt"><input type="radio" name="product" id="p-{p['id']}" value="{p['id']}"{' checked' if i == 0 else ''}>
