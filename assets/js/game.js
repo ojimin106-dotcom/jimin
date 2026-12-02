@@ -33,18 +33,22 @@
   /* ---------- 소리 (파일 없이 브라우저에서 합성) ---------- */
   var ctx = null;
   function audio() {
-    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; } }
-    if (ctx && ctx.state === 'suspended') ctx.resume();
+    try {
+      if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; ctx = AC ? new AC() : null; }
+      if (ctx && ctx.state === 'suspended' && ctx.resume) { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); }
+    } catch (e) { ctx = null; }
     return ctx;
   }
   function tone(freq, dur, type, vol, slideTo) {
     if (muted) return;
-    var a = audio(); if (!a) return;
-    var o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
-    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
-    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
-    g.gain.setValueAtTime(vol || 0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+    try {
+      var a = audio(); if (!a) return;
+      var o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+      g.gain.setValueAtTime(vol || 0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+    } catch (e) { /* 소리가 안 나도 게임은 계속 */ }
   }
   var sfx = {
     hit: function (c) { tone(c >= 3 ? 880 : 660, 0.12, 'triangle', 0.2, c >= 3 ? 1320 : 990); },
@@ -106,31 +110,46 @@
     later(spawn, lv[0] * (0.75 + Math.random() * 0.5));
   }
 
+  function safe(fn) { try { fn(); } catch (e) {} }
   function press(h) {
     if (!state.running) return;
     var kind = h.classList.contains('up') && !h.classList.contains('hit') ? h.dataset.kind : '';
     if (kind === 'letter') {
       state.combo += 1;
       var pts = state.combo >= 3 ? 2 : 1;
-      state.score += pts;
-      h.classList.add('hit'); popText(h, '+' + pts); shake(false); sfx.hit(state.combo);
-      later(function () { hide(h); }, 160);
+      state.score += pts; paint();
+      h.classList.add('hit'); later(function () { hide(h); }, 160);
+      safe(function () { popText(h, '+' + pts); }); safe(function () { shake(false); }); safe(function () { sfx.hit(state.combo); });
     } else if (kind === 'bee') {
       state.score = Math.max(0, state.score - 3);
-      state.combo = 0;
-      h.classList.add('hit'); popText(h, '−3', true); shake(true); sfx.bee();
-      later(function () { hide(h); }, 200);
+      state.combo = 0; paint();
+      h.classList.add('hit'); later(function () { hide(h); }, 200);
+      safe(function () { popText(h, '−3', true); }); safe(function () { shake(true); }); safe(sfx.bee);
     } else {
-      if (state.combo) popText(h, '콤보 끝', true);
-      state.combo = 0; sfx.miss();
+      var had = state.combo;
+      state.combo = 0; paint();
+      if (had) safe(function () { popText(h, '콤보 끝', true); });
+      safe(sfx.miss);
     }
-    paint();
   }
-  holes.forEach(function (h) {
-    h.addEventListener('pointerdown', function (ev) { ev.preventDefault(); press(h); });
-    // 키보드 사용자: Enter/Space
-    h.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); press(h); } });
-  });
+  // 휴대폰마다 터치 방식이 달라서 여러 신호를 모두 받고, 한 번 누름은 한 번만 셈
+  function bindTap(el, fn) {
+    var last = 0;
+    function go(ev) {
+      var now = Date.now();
+      if (ev.cancelable) ev.preventDefault();
+      if (now - last < 120) return;
+      last = now; fn();
+    }
+    if (window.PointerEvent) el.addEventListener('pointerdown', go);
+    else {
+      el.addEventListener('touchstart', go, { passive: false });
+      el.addEventListener('mousedown', go);
+    }
+    // 위 신호가 막힌 브라우저를 위한 예비 (키보드 Enter도 여기로 옴)
+    el.addEventListener('click', function (ev) { ev.preventDefault(); if (Date.now() - last > 450) { last = Date.now(); fn(); } });
+  }
+  holes.forEach(function (h) { bindTap(h, function () { press(h); }); });
 
   /* ---------- 진행 ---------- */
   function clearAll() { timers.forEach(clearTimeout); timers = []; clearInterval(tick); holes.forEach(hide); }
