@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>꽃 편지 잡기 · 꽃말 우체국</title>
+<meta name="description" content="30초 동안 꽃 편지를 잡고 가상 쿠폰을 받아 보세요.">
+<meta property="og:title" content="꽃 편지 잡기 · 꽃말 우체국">
+<meta property="og:description" content="30초 동안 꽃 편지를 잡고 가상 쿠폰을 받아 보세요.">
+<meta property="og:image" content="assets/img/logo.png">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/game.css">
+</head>
+<body class="">
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt=""><span>꽃말 우체국</span></a>
+    <nav class="nav" aria-label="주요 메뉴"><ul><li><a href="index.html">홈</a></li><li><a href="about.html">브랜드 이야기</a></li><li><a href="how.html">이용 안내</a></li><li><a href="shop.html">상품</a></li><li><a href="gift.html">선물 가이드</a></li><li><a href="flowers.html">꽃말 사전</a></li><li><a href="media.html">홍보 영상</a></li><li><a href="game.html" aria-current="page">쿠폰 게임</a></li></ul></nav>
+    <div class="header-cta"><a class="btn sm" href="checkout.html">주문하기</a></div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="wrap"><div class="stack" style="gap:12px">
+<p class="eyebrow">EVENT GAME</p><h1>꽃 편지 잡기</h1><p class="lead">화분에서 피어나는 꽃 편지를 30초 동안 잡아 보세요. 20점부터 가상 쿠폰을 드려요.</p></div></div></section>
+<section class="section game-section"><div class="wrap">
+<div class="game-shell">
+  <div class="game-hud" aria-live="off">
+    <div class="hud-box"><span>점수</span><b id="score">0</b></div>
+    <div class="hud-box"><span>남은 시간</span><b id="time">30</b></div>
+    <div class="hud-box combo" id="combo-box"><span>콤보</span><b id="combo">0</b></div>
+  </div>
+  <div class="game-bar">
+    <div class="time-track" aria-hidden="true"><div class="time-fill" id="time-fill"></div></div>
+    <span>최고 <b id="best">0</b>점</span>
+    <button class="sound-btn" type="button" id="sound-btn" aria-pressed="false">소리 켜짐</button>
+  </div>
+  <div class="board-wrap">
+    <div class="board" id="board"><button class="hole" type="button" aria-label="화분"><span class="rim"></span><span class="who"><svg class="letter" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 22)"><path d="M0 8 Q-2 18 0 26" stroke="#5E8A4E" stroke-width="3" fill="none"/>
+<ellipse cx="-9" cy="20" rx="7" ry="3.5" fill="#7FA866" transform="rotate(-25 -9 20)"/>
+<g fill="#E58FA0"><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(288)"/></g>
+<circle r="5.5" fill="#F2C94C"/></g>
+<rect x="12" y="44" width="76" height="50" rx="9" fill="#FFF8EE" stroke="#6B2C3B" stroke-width="3"/>
+<path d="M14 48 L50 72 L86 48" fill="none" stroke="#6B2C3B" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="36" cy="80" r="3.6" fill="#3A2128"/><circle cx="64" cy="80" r="3.6" fill="#3A2128"/>
+<circle cx="37.2" cy="78.8" r="1.2" fill="#fff"/><circle cx="65.2" cy="78.8" r="1.2" fill="#fff"/>
+<ellipse cx="28" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/><ellipse cx="72" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/>
+<path d="M45 84 Q50 89 55 84" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 63 c-3-4-9-1-6 4 l6 5 6-5 c3-5-3-8-6-4z" fill="#6B2C3B"/>
+</svg><svg class="bee" viewBox="0 0 100 100" aria-hidden="true">
+<ellipse cx="36" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(-25 36 36)"/>
+<ellipse cx="64" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(25 64 36)"/>
+<ellipse cx="50" cy="70" rx="34" ry="26" fill="#F2C94C" stroke="#3A2128" stroke-width="3"/>
+<path d="M33 49 Q30 70 33 91 M50 44 Q47 70 50 96 M67 49 Q70 70 67 91" stroke="#3A2128" stroke-width="7" fill="none"/>
+<circle cx="38" cy="64" r="4" fill="#fff"/><circle cx="62" cy="64" r="4" fill="#fff"/>
+<path d="M33 58 l9 4 M67 58 l-9 4" stroke="#3A2128" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="65" r="2.2" fill="#3A2128"/><circle cx="62" cy="65" r="2.2" fill="#3A2128"/>
+<path d="M44 78 Q50 74 56 78" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+</svg></span><span class="pot"></span></button><button class="hole" type="button" aria-label="화분"><span class="rim"></span><span class="who"><svg class="letter" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 22)"><path d="M0 8 Q-2 18 0 26" stroke="#5E8A4E" stroke-width="3" fill="none"/>
+<ellipse cx="-9" cy="20" rx="7" ry="3.5" fill="#7FA866" transform="rotate(-25 -9 20)"/>
+<g fill="#E58FA0"><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(288)"/></g>
+<circle r="5.5" fill="#F2C94C"/></g>
+<rect x="12" y="44" width="76" height="50" rx="9" fill="#FFF8EE" stroke="#6B2C3B" stroke-width="3"/>
+<path d="M14 48 L50 72 L86 48" fill="none" stroke="#6B2C3B" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="36" cy="80" r="3.6" fill="#3A2128"/><circle cx="64" cy="80" r="3.6" fill="#3A2128"/>
+<circle cx="37.2" cy="78.8" r="1.2" fill="#fff"/><circle cx="65.2" cy="78.8" r="1.2" fill="#fff"/>
+<ellipse cx="28" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/><ellipse cx="72" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/>
+<path d="M45 84 Q50 89 55 84" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 63 c-3-4-9-1-6 4 l6 5 6-5 c3-5-3-8-6-4z" fill="#6B2C3B"/>
+</svg><svg class="bee" viewBox="0 0 100 100" aria-hidden="true">
+<ellipse cx="36" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(-25 36 36)"/>
+<ellipse cx="64" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(25 64 36)"/>
+<ellipse cx="50" cy="70" rx="34" ry="26" fill="#F2C94C" stroke="#3A2128" stroke-width="3"/>
+<path d="M33 49 Q30 70 33 91 M50 44 Q47 70 50 96 M67 49 Q70 70 67 91" stroke="#3A2128" stroke-width="7" fill="none"/>
+<circle cx="38" cy="64" r="4" fill="#fff"/><circle cx="62" cy="64" r="4" fill="#fff"/>
+<path d="M33 58 l9 4 M67 58 l-9 4" stroke="#3A2128" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="65" r="2.2" fill="#3A2128"/><circle cx="62" cy="65" r="2.2" fill="#3A2128"/>
+<path d="M44 78 Q50 74 56 78" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+</svg></span><span class="pot"></span></button><button class="hole" type="button" aria-label="화분"><span class="rim"></span><span class="who"><svg class="letter" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 22)"><path d="M0 8 Q-2 18 0 26" stroke="#5E8A4E" stroke-width="3" fill="none"/>
+<ellipse cx="-9" cy="20" rx="7" ry="3.5" fill="#7FA866" transform="rotate(-25 -9 20)"/>
+<g fill="#E58FA0"><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(288)"/></g>
+<circle r="5.5" fill="#F2C94C"/></g>
+<rect x="12" y="44" width="76" height="50" rx="9" fill="#FFF8EE" stroke="#6B2C3B" stroke-width="3"/>
+<path d="M14 48 L50 72 L86 48" fill="none" stroke="#6B2C3B" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="36" cy="80" r="3.6" fill="#3A2128"/><circle cx="64" cy="80" r="3.6" fill="#3A2128"/>
+<circle cx="37.2" cy="78.8" r="1.2" fill="#fff"/><circle cx="65.2" cy="78.8" r="1.2" fill="#fff"/>
+<ellipse cx="28" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/><ellipse cx="72" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/>
+<path d="M45 84 Q50 89 55 84" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 63 c-3-4-9-1-6 4 l6 5 6-5 c3-5-3-8-6-4z" fill="#6B2C3B"/>
+</svg><svg class="bee" viewBox="0 0 100 100" aria-hidden="true">
+<ellipse cx="36" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(-25 36 36)"/>
+<ellipse cx="64" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(25 64 36)"/>
+<ellipse cx="50" cy="70" rx="34" ry="26" fill="#F2C94C" stroke="#3A2128" stroke-width="3"/>
+<path d="M33 49 Q30 70 33 91 M50 44 Q47 70 50 96 M67 49 Q70 70 67 91" stroke="#3A2128" stroke-width="7" fill="none"/>
+<circle cx="38" cy="64" r="4" fill="#fff"/><circle cx="62" cy="64" r="4" fill="#fff"/>
+<path d="M33 58 l9 4 M67 58 l-9 4" stroke="#3A2128" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="65" r="2.2" fill="#3A2128"/><circle cx="62" cy="65" r="2.2" fill="#3A2128"/>
+<path d="M44 78 Q50 74 56 78" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+</svg></span><span class="pot"></span></button><button class="hole" type="button" aria-label="화분"><span class="rim"></span><span class="who"><svg class="letter" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 22)"><path d="M0 8 Q-2 18 0 26" stroke="#5E8A4E" stroke-width="3" fill="none"/>
+<ellipse cx="-9" cy="20" rx="7" ry="3.5" fill="#7FA866" transform="rotate(-25 -9 20)"/>
+<g fill="#E58FA0"><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(288)"/></g>
+<circle r="5.5" fill="#F2C94C"/></g>
+<rect x="12" y="44" width="76" height="50" rx="9" fill="#FFF8EE" stroke="#6B2C3B" stroke-width="3"/>
+<path d="M14 48 L50 72 L86 48" fill="none" stroke="#6B2C3B" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="36" cy="80" r="3.6" fill="#3A2128"/><circle cx="64" cy="80" r="3.6" fill="#3A2128"/>
+<circle cx="37.2" cy="78.8" r="1.2" fill="#fff"/><circle cx="65.2" cy="78.8" r="1.2" fill="#fff"/>
+<ellipse cx="28" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/><ellipse cx="72" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/>
+<path d="M45 84 Q50 89 55 84" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 63 c-3-4-9-1-6 4 l6 5 6-5 c3-5-3-8-6-4z" fill="#6B2C3B"/>
+</svg><svg class="bee" viewBox="0 0 100 100" aria-hidden="true">
+<ellipse cx="36" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(-25 36 36)"/>
+<ellipse cx="64" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(25 64 36)"/>
+<ellipse cx="50" cy="70" rx="34" ry="26" fill="#F2C94C" stroke="#3A2128" stroke-width="3"/>
+<path d="M33 49 Q30 70 33 91 M50 44 Q47 70 50 96 M67 49 Q70 70 67 91" stroke="#3A2128" stroke-width="7" fill="none"/>
+<circle cx="38" cy="64" r="4" fill="#fff"/><circle cx="62" cy="64" r="4" fill="#fff"/>
+<path d="M33 58 l9 4 M67 58 l-9 4" stroke="#3A2128" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="65" r="2.2" fill="#3A2128"/><circle cx="62" cy="65" r="2.2" fill="#3A2128"/>
+<path d="M44 78 Q50 74 56 78" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+</svg></span><span class="pot"></span></button><button class="hole" type="button" aria-label="화분"><span class="rim"></span><span class="who"><svg class="letter" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 22)"><path d="M0 8 Q-2 18 0 26" stroke="#5E8A4E" stroke-width="3" fill="none"/>
+<ellipse cx="-9" cy="20" rx="7" ry="3.5" fill="#7FA866" transform="rotate(-25 -9 20)"/>
+<g fill="#E58FA0"><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(288)"/></g>
+<circle r="5.5" fill="#F2C94C"/></g>
+<rect x="12" y="44" width="76" height="50" rx="9" fill="#FFF8EE" stroke="#6B2C3B" stroke-width="3"/>
+<path d="M14 48 L50 72 L86 48" fill="none" stroke="#6B2C3B" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="36" cy="80" r="3.6" fill="#3A2128"/><circle cx="64" cy="80" r="3.6" fill="#3A2128"/>
+<circle cx="37.2" cy="78.8" r="1.2" fill="#fff"/><circle cx="65.2" cy="78.8" r="1.2" fill="#fff"/>
+<ellipse cx="28" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/><ellipse cx="72" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/>
+<path d="M45 84 Q50 89 55 84" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 63 c-3-4-9-1-6 4 l6 5 6-5 c3-5-3-8-6-4z" fill="#6B2C3B"/>
+</svg><svg class="bee" viewBox="0 0 100 100" aria-hidden="true">
+<ellipse cx="36" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(-25 36 36)"/>
+<ellipse cx="64" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(25 64 36)"/>
+<ellipse cx="50" cy="70" rx="34" ry="26" fill="#F2C94C" stroke="#3A2128" stroke-width="3"/>
+<path d="M33 49 Q30 70 33 91 M50 44 Q47 70 50 96 M67 49 Q70 70 67 91" stroke="#3A2128" stroke-width="7" fill="none"/>
+<circle cx="38" cy="64" r="4" fill="#fff"/><circle cx="62" cy="64" r="4" fill="#fff"/>
+<path d="M33 58 l9 4 M67 58 l-9 4" stroke="#3A2128" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="65" r="2.2" fill="#3A2128"/><circle cx="62" cy="65" r="2.2" fill="#3A2128"/>
+<path d="M44 78 Q50 74 56 78" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+</svg></span><span class="pot"></span></button><button class="hole" type="button" aria-label="화분"><span class="rim"></span><span class="who"><svg class="letter" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 22)"><path d="M0 8 Q-2 18 0 26" stroke="#5E8A4E" stroke-width="3" fill="none"/>
+<ellipse cx="-9" cy="20" rx="7" ry="3.5" fill="#7FA866" transform="rotate(-25 -9 20)"/>
+<g fill="#E58FA0"><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(288)"/></g>
+<circle r="5.5" fill="#F2C94C"/></g>
+<rect x="12" y="44" width="76" height="50" rx="9" fill="#FFF8EE" stroke="#6B2C3B" stroke-width="3"/>
+<path d="M14 48 L50 72 L86 48" fill="none" stroke="#6B2C3B" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="36" cy="80" r="3.6" fill="#3A2128"/><circle cx="64" cy="80" r="3.6" fill="#3A2128"/>
+<circle cx="37.2" cy="78.8" r="1.2" fill="#fff"/><circle cx="65.2" cy="78.8" r="1.2" fill="#fff"/>
+<ellipse cx="28" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/><ellipse cx="72" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/>
+<path d="M45 84 Q50 89 55 84" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 63 c-3-4-9-1-6 4 l6 5 6-5 c3-5-3-8-6-4z" fill="#6B2C3B"/>
+</svg><svg class="bee" viewBox="0 0 100 100" aria-hidden="true">
+<ellipse cx="36" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(-25 36 36)"/>
+<ellipse cx="64" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(25 64 36)"/>
+<ellipse cx="50" cy="70" rx="34" ry="26" fill="#F2C94C" stroke="#3A2128" stroke-width="3"/>
+<path d="M33 49 Q30 70 33 91 M50 44 Q47 70 50 96 M67 49 Q70 70 67 91" stroke="#3A2128" stroke-width="7" fill="none"/>
+<circle cx="38" cy="64" r="4" fill="#fff"/><circle cx="62" cy="64" r="4" fill="#fff"/>
+<path d="M33 58 l9 4 M67 58 l-9 4" stroke="#3A2128" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="65" r="2.2" fill="#3A2128"/><circle cx="62" cy="65" r="2.2" fill="#3A2128"/>
+<path d="M44 78 Q50 74 56 78" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+</svg></span><span class="pot"></span></button><button class="hole" type="button" aria-label="화분"><span class="rim"></span><span class="who"><svg class="letter" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 22)"><path d="M0 8 Q-2 18 0 26" stroke="#5E8A4E" stroke-width="3" fill="none"/>
+<ellipse cx="-9" cy="20" rx="7" ry="3.5" fill="#7FA866" transform="rotate(-25 -9 20)"/>
+<g fill="#E58FA0"><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(288)"/></g>
+<circle r="5.5" fill="#F2C94C"/></g>
+<rect x="12" y="44" width="76" height="50" rx="9" fill="#FFF8EE" stroke="#6B2C3B" stroke-width="3"/>
+<path d="M14 48 L50 72 L86 48" fill="none" stroke="#6B2C3B" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="36" cy="80" r="3.6" fill="#3A2128"/><circle cx="64" cy="80" r="3.6" fill="#3A2128"/>
+<circle cx="37.2" cy="78.8" r="1.2" fill="#fff"/><circle cx="65.2" cy="78.8" r="1.2" fill="#fff"/>
+<ellipse cx="28" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/><ellipse cx="72" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/>
+<path d="M45 84 Q50 89 55 84" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 63 c-3-4-9-1-6 4 l6 5 6-5 c3-5-3-8-6-4z" fill="#6B2C3B"/>
+</svg><svg class="bee" viewBox="0 0 100 100" aria-hidden="true">
+<ellipse cx="36" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(-25 36 36)"/>
+<ellipse cx="64" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(25 64 36)"/>
+<ellipse cx="50" cy="70" rx="34" ry="26" fill="#F2C94C" stroke="#3A2128" stroke-width="3"/>
+<path d="M33 49 Q30 70 33 91 M50 44 Q47 70 50 96 M67 49 Q70 70 67 91" stroke="#3A2128" stroke-width="7" fill="none"/>
+<circle cx="38" cy="64" r="4" fill="#fff"/><circle cx="62" cy="64" r="4" fill="#fff"/>
+<path d="M33 58 l9 4 M67 58 l-9 4" stroke="#3A2128" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="65" r="2.2" fill="#3A2128"/><circle cx="62" cy="65" r="2.2" fill="#3A2128"/>
+<path d="M44 78 Q50 74 56 78" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+</svg></span><span class="pot"></span></button><button class="hole" type="button" aria-label="화분"><span class="rim"></span><span class="who"><svg class="letter" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 22)"><path d="M0 8 Q-2 18 0 26" stroke="#5E8A4E" stroke-width="3" fill="none"/>
+<ellipse cx="-9" cy="20" rx="7" ry="3.5" fill="#7FA866" transform="rotate(-25 -9 20)"/>
+<g fill="#E58FA0"><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(288)"/></g>
+<circle r="5.5" fill="#F2C94C"/></g>
+<rect x="12" y="44" width="76" height="50" rx="9" fill="#FFF8EE" stroke="#6B2C3B" stroke-width="3"/>
+<path d="M14 48 L50 72 L86 48" fill="none" stroke="#6B2C3B" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="36" cy="80" r="3.6" fill="#3A2128"/><circle cx="64" cy="80" r="3.6" fill="#3A2128"/>
+<circle cx="37.2" cy="78.8" r="1.2" fill="#fff"/><circle cx="65.2" cy="78.8" r="1.2" fill="#fff"/>
+<ellipse cx="28" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/><ellipse cx="72" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/>
+<path d="M45 84 Q50 89 55 84" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 63 c-3-4-9-1-6 4 l6 5 6-5 c3-5-3-8-6-4z" fill="#6B2C3B"/>
+</svg><svg class="bee" viewBox="0 0 100 100" aria-hidden="true">
+<ellipse cx="36" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(-25 36 36)"/>
+<ellipse cx="64" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(25 64 36)"/>
+<ellipse cx="50" cy="70" rx="34" ry="26" fill="#F2C94C" stroke="#3A2128" stroke-width="3"/>
+<path d="M33 49 Q30 70 33 91 M50 44 Q47 70 50 96 M67 49 Q70 70 67 91" stroke="#3A2128" stroke-width="7" fill="none"/>
+<circle cx="38" cy="64" r="4" fill="#fff"/><circle cx="62" cy="64" r="4" fill="#fff"/>
+<path d="M33 58 l9 4 M67 58 l-9 4" stroke="#3A2128" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="65" r="2.2" fill="#3A2128"/><circle cx="62" cy="65" r="2.2" fill="#3A2128"/>
+<path d="M44 78 Q50 74 56 78" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+</svg></span><span class="pot"></span></button><button class="hole" type="button" aria-label="화분"><span class="rim"></span><span class="who"><svg class="letter" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 22)"><path d="M0 8 Q-2 18 0 26" stroke="#5E8A4E" stroke-width="3" fill="none"/>
+<ellipse cx="-9" cy="20" rx="7" ry="3.5" fill="#7FA866" transform="rotate(-25 -9 20)"/>
+<g fill="#E58FA0"><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(288)"/></g>
+<circle r="5.5" fill="#F2C94C"/></g>
+<rect x="12" y="44" width="76" height="50" rx="9" fill="#FFF8EE" stroke="#6B2C3B" stroke-width="3"/>
+<path d="M14 48 L50 72 L86 48" fill="none" stroke="#6B2C3B" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="36" cy="80" r="3.6" fill="#3A2128"/><circle cx="64" cy="80" r="3.6" fill="#3A2128"/>
+<circle cx="37.2" cy="78.8" r="1.2" fill="#fff"/><circle cx="65.2" cy="78.8" r="1.2" fill="#fff"/>
+<ellipse cx="28" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/><ellipse cx="72" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/>
+<path d="M45 84 Q50 89 55 84" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 63 c-3-4-9-1-6 4 l6 5 6-5 c3-5-3-8-6-4z" fill="#6B2C3B"/>
+</svg><svg class="bee" viewBox="0 0 100 100" aria-hidden="true">
+<ellipse cx="36" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(-25 36 36)"/>
+<ellipse cx="64" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(25 64 36)"/>
+<ellipse cx="50" cy="70" rx="34" ry="26" fill="#F2C94C" stroke="#3A2128" stroke-width="3"/>
+<path d="M33 49 Q30 70 33 91 M50 44 Q47 70 50 96 M67 49 Q70 70 67 91" stroke="#3A2128" stroke-width="7" fill="none"/>
+<circle cx="38" cy="64" r="4" fill="#fff"/><circle cx="62" cy="64" r="4" fill="#fff"/>
+<path d="M33 58 l9 4 M67 58 l-9 4" stroke="#3A2128" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="65" r="2.2" fill="#3A2128"/><circle cx="62" cy="65" r="2.2" fill="#3A2128"/>
+<path d="M44 78 Q50 74 56 78" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+</svg></span><span class="pot"></span></button></div>
+
+    <div class="overlay" id="start-screen"><div class="card-in">
+      <h2>꽃 편지 잡기</h2>
+      <ul class="rules">
+        <li><span><svg class="letter" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 22)"><path d="M0 8 Q-2 18 0 26" stroke="#5E8A4E" stroke-width="3" fill="none"/>
+<ellipse cx="-9" cy="20" rx="7" ry="3.5" fill="#7FA866" transform="rotate(-25 -9 20)"/>
+<g fill="#E58FA0"><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate(288)"/></g>
+<circle r="5.5" fill="#F2C94C"/></g>
+<rect x="12" y="44" width="76" height="50" rx="9" fill="#FFF8EE" stroke="#6B2C3B" stroke-width="3"/>
+<path d="M14 48 L50 72 L86 48" fill="none" stroke="#6B2C3B" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="36" cy="80" r="3.6" fill="#3A2128"/><circle cx="64" cy="80" r="3.6" fill="#3A2128"/>
+<circle cx="37.2" cy="78.8" r="1.2" fill="#fff"/><circle cx="65.2" cy="78.8" r="1.2" fill="#fff"/>
+<ellipse cx="28" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/><ellipse cx="72" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/>
+<path d="M45 84 Q50 89 55 84" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 63 c-3-4-9-1-6 4 l6 5 6-5 c3-5-3-8-6-4z" fill="#6B2C3B"/>
+</svg></span><span><b>꽃 편지</b>를 누르면 +1점, <b>3번 연속</b>부터는 +2점</span></li>
+        <li><span><svg class="bee" viewBox="0 0 100 100" aria-hidden="true">
+<ellipse cx="36" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(-25 36 36)"/>
+<ellipse cx="64" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(25 64 36)"/>
+<ellipse cx="50" cy="70" rx="34" ry="26" fill="#F2C94C" stroke="#3A2128" stroke-width="3"/>
+<path d="M33 49 Q30 70 33 91 M50 44 Q47 70 50 96 M67 49 Q70 70 67 91" stroke="#3A2128" stroke-width="7" fill="none"/>
+<circle cx="38" cy="64" r="4" fill="#fff"/><circle cx="62" cy="64" r="4" fill="#fff"/>
+<path d="M33 58 l9 4 M67 58 l-9 4" stroke="#3A2128" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="65" r="2.2" fill="#3A2128"/><circle cx="62" cy="65" r="2.2" fill="#3A2128"/>
+<path d="M44 78 Q50 74 56 78" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+</svg></span><span><b>꿀벌</b>을 누르면 −3점! 콤보도 사라져요</span></li>
+        <li><span style="width:30px;text-align:center">⏱</span><span>빈 화분을 누르면 콤보 끝 · 10초마다 빨라져요</span></li>
+      </ul>
+      <button class="btn lg block" type="button" id="start-btn">게임 시작</button>
+    </div></div>
+
+    <div class="overlay" id="count-screen" hidden><p class="countdown" id="count-num" aria-live="assertive">3</p></div>
+
+    <div class="overlay" id="result-screen" hidden><div class="card-in" aria-live="polite">
+      <h2 id="result-title">결과</h2>
+      <p class="final-score"><span id="final-score">0</span><span style="font-size:22px">점</span></p>
+      <p class="best-line" id="best-line"></p>
+      <div class="coupon" id="coupon"></div>
+      <div class="btn-row">
+        <button class="btn" type="button" id="again-btn">다시 하기</button>
+        <a class="btn ghost" href="index.html">홈페이지로</a>
+      </div>
+      <a class="btn ghost sm block" id="order-btn" href="checkout.html">꽃 편지 주문하러 가기</a>
+    </div></div>
+  </div>
+</div>
+</div></section>
+
+<section class="section white"><div class="wrap grid c2">
+  <div class="stack">
+    <h2 style="font-size:26px">점수별 가상 쿠폰</h2>
+    <table class="tier-table"><thead><tr><th scope="col">점수</th><th scope="col">쿠폰</th></tr></thead><tbody>
+      <tr><td>20점 이상</td><td>꽃말 꽃 1송이 추가 증정</td></tr>
+      <tr><td>30점 이상</td><td>택배 배송비 무료 (4,000원)</td></tr>
+      <tr><td>40점 이상</td><td>편지 + 꽃다발 5,000원 할인</td></tr>
+    </tbody></table>
+    <p class="muted small">수업용 가상 쿠폰이에요. 실제 결제에는 적용되지 않아요. 최고 기록은 지금 쓰는 휴대폰에만 저장돼요.</p>
+  </div>
+  <div class="stack">
+    <h2 style="font-size:26px">친구 휴대폰으로 바로 열기</h2>
+    <div class="game-qr">
+      <div id="game-qr" role="img" aria-label="꽃 편지 잡기 게임 QR 코드"></div>
+      <div class="stack" style="gap:8px;min-width:0;flex:1 1 180px"><p class="muted small">카메라로 비추면 게임이 열려요.</p><p class="url-text small" id="game-url"></p></div>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack" style="gap:12px">
+        <h2>꽃말 우체국 · FLOWER POST</h2>
+        <p>직접 쓴 편지와 꽃말을 담은 꽃을 함께 보내는 꽃집이에요.<br>매장: 경기도 안양시 동안구 · 택배 배송 및 매장 픽업</p>
+      </div>
+      <div>
+        <p class="footer-title">둘러보기</p>
+        <ul><li><a href="about.html">브랜드 이야기</a></li><li><a href="how.html">이용 안내</a></li><li><a href="shop.html">상품</a></li><li><a href="gift.html">선물 가이드</a></li><li><a href="flowers.html">꽃말 사전</a></li><li><a href="media.html">홍보 영상</a></li><li><a href="game.html">쿠폰 게임</a></li></ul>
+      </div>
+      <div>
+        <p class="footer-title">주문</p>
+        <ul>
+          <li><a href="checkout.html">바로 주문하기</a></li>
+          <li><a href="product-letter.html">편지 + 꽃 1~2송이</a></li><li><a href="product-mini.html">편지 + 미니 꽃다발</a></li><li><a href="product-bouquet.html">편지 + 꽃다발</a></li>
+          <li><a href="how.html#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-note">수업 과제로 만든 가상 브랜드이며 실제 판매 정보가 아닙니다. 결제는 토스페이먼츠 테스트 환경으로, 실제로 돈이 빠져나가지 않습니다.<br>로고·이미지는 AI(Claude) 생성물입니다 · 꽃말 출처: 시대일보(2014.2.6 / 2014.10.2) 농식품부·농진청 ‘이달의 꽃’ 프리지아·리시안셔스, 그 외는 일반적으로 알려진 꽃말</p>
+  </div>
+</footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="assets/js/game.js"></script>
+</body>
+</html>
