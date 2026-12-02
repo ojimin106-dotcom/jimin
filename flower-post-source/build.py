@@ -123,6 +123,7 @@ NAV = [
     ('gift', 'gift.html', '선물 가이드'),
     ('flowers', 'flowers.html', '꽃말 사전'),
     ('media', 'media.html', '홍보 영상'),
+    ('game', 'game.html', '쿠폰 게임'),
 ]
 
 e = html.escape
@@ -149,6 +150,31 @@ ICON = {
     'check': '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFFDFA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     'x': '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFDFA" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 }
+
+# 게임 캐릭터: 꽃이 피어난 편지 봉투 '꽃 편지' / 함정: 꿀벌
+LETTER_SVG = '''<svg class="letter" viewBox="0 0 100 100" aria-hidden="true">
+<g transform="translate(50 22)"><path d="M0 8 Q-2 18 0 26" stroke="#5E8A4E" stroke-width="3" fill="none"/>
+<ellipse cx="-9" cy="20" rx="7" ry="3.5" fill="#7FA866" transform="rotate(-25 -9 20)"/>
+<g fill="#E58FA0">''' + ''.join(f'<ellipse cx="0" cy="-8" rx="6.5" ry="9" transform="rotate({a})"/>' for a in range(0, 360, 72)) + '''</g>
+<circle r="5.5" fill="#F2C94C"/></g>
+<rect x="12" y="44" width="76" height="50" rx="9" fill="#FFF8EE" stroke="#6B2C3B" stroke-width="3"/>
+<path d="M14 48 L50 72 L86 48" fill="none" stroke="#6B2C3B" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="36" cy="80" r="3.6" fill="#3A2128"/><circle cx="64" cy="80" r="3.6" fill="#3A2128"/>
+<circle cx="37.2" cy="78.8" r="1.2" fill="#fff"/><circle cx="65.2" cy="78.8" r="1.2" fill="#fff"/>
+<ellipse cx="28" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/><ellipse cx="72" cy="86" rx="5" ry="3" fill="#F2A7B0" opacity=".8"/>
+<path d="M45 84 Q50 89 55 84" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M50 63 c-3-4-9-1-6 4 l6 5 6-5 c3-5-3-8-6-4z" fill="#6B2C3B"/>
+</svg>'''
+BEE_SVG = '''<svg class="bee" viewBox="0 0 100 100" aria-hidden="true">
+<ellipse cx="36" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(-25 36 36)"/>
+<ellipse cx="64" cy="36" rx="15" ry="20" fill="#DDEFFA" stroke="#8BB4CC" stroke-width="2" transform="rotate(25 64 36)"/>
+<ellipse cx="50" cy="70" rx="34" ry="26" fill="#F2C94C" stroke="#3A2128" stroke-width="3"/>
+<path d="M33 49 Q30 70 33 91 M50 44 Q47 70 50 96 M67 49 Q70 70 67 91" stroke="#3A2128" stroke-width="7" fill="none"/>
+<circle cx="38" cy="64" r="4" fill="#fff"/><circle cx="62" cy="64" r="4" fill="#fff"/>
+<path d="M33 58 l9 4 M67 58 l-9 4" stroke="#3A2128" stroke-width="3" stroke-linecap="round"/>
+<circle cx="38" cy="65" r="2.2" fill="#3A2128"/><circle cx="62" cy="65" r="2.2" fill="#3A2128"/>
+<path d="M44 78 Q50 74 56 78" fill="none" stroke="#3A2128" stroke-width="2.4" stroke-linecap="round"/>
+</svg>'''
 
 # ---------------------------------------------------------------- 레이아웃
 def page(fname, title, active, body, desc='말로 하기 쑥스러운 진심, 꽃말에 담아 대신 전해드립니다.', head_extra='', scripts='', body_class=''):
@@ -322,7 +348,13 @@ def build():
   {steps_block()}
 </div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
+<section class="section tint"><div class="wrap">
+  <div class="section-head row" style="margin-bottom:0"><div class="stack" style="gap:10px"><p class="eyebrow">EVENT GAME</p><h2 class="h-section">30초 꽃 편지 잡기</h2>
+  <p class="lead">화분에서 피어나는 꽃 편지를 잡고 점수에 따라 가상 쿠폰을 받아 가세요. 꿀벌은 조심!</p></div>
+  <a class="btn" href="game.html">게임하러 가기</a></div>
+</div></section>
+
+<section class="section"><div class="wrap">
   <div class="banner"><div class="stack" style="gap:8px"><h2>누구에게 마음을 전하고 싶으신가요?</h2><p>오늘 주문하면 모레부터 받을 수 있어요. 매장 픽업도 가능해요.</p></div>
   <a class="btn light lg" href="checkout.html">꽃 편지 주문하기</a></div>
 </div></section>'''
@@ -520,6 +552,74 @@ def build():
 </div></section>'''
     pages.append(page('media.html', '홍보 영상 · 꽃말 우체국', 'media', body,
                       scripts='<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="assets/js/media.js"></script>'))
+
+    # ---- 쿠폰 게임 (꽃 편지 잡기)
+    hole = f'<button class="hole" type="button" aria-label="화분"><span class="rim"></span><span class="who">{LETTER_SVG}{BEE_SVG}</span><span class="pot"></span></button>'
+    body = head('EVENT GAME', '꽃 편지 잡기', '화분에서 피어나는 꽃 편지를 30초 동안 잡아 보세요. 20점부터 가상 쿠폰을 드려요.') + f'''
+<section class="section game-section"><div class="wrap">
+<div class="game-shell">
+  <div class="game-hud" aria-live="off">
+    <div class="hud-box"><span>점수</span><b id="score">0</b></div>
+    <div class="hud-box"><span>남은 시간</span><b id="time">30</b></div>
+    <div class="hud-box combo" id="combo-box"><span>콤보</span><b id="combo">0</b></div>
+  </div>
+  <div class="game-bar">
+    <div class="time-track" aria-hidden="true"><div class="time-fill" id="time-fill"></div></div>
+    <span>최고 <b id="best">0</b>점</span>
+    <button class="sound-btn" type="button" id="sound-btn" aria-pressed="false">소리 켜짐</button>
+  </div>
+  <div class="board-wrap">
+    <div class="board" id="board">{hole * 9}</div>
+
+    <div class="overlay" id="start-screen"><div class="card-in">
+      <h2>꽃 편지 잡기</h2>
+      <ul class="rules">
+        <li><span>{LETTER_SVG}</span><span><b>꽃 편지</b>를 누르면 +1점, <b>3번 연속</b>부터는 +2점</span></li>
+        <li><span>{BEE_SVG}</span><span><b>꿀벌</b>을 누르면 −3점! 콤보도 사라져요</span></li>
+        <li><span style="width:30px;text-align:center">⏱</span><span>빈 화분을 누르면 콤보 끝 · 10초마다 빨라져요</span></li>
+      </ul>
+      <button class="btn lg block" type="button" id="start-btn">게임 시작</button>
+    </div></div>
+
+    <div class="overlay" id="count-screen" hidden><p class="countdown" id="count-num" aria-live="assertive">3</p></div>
+
+    <div class="overlay" id="result-screen" hidden><div class="card-in" aria-live="polite">
+      <h2 id="result-title">결과</h2>
+      <p class="final-score"><span id="final-score">0</span><span style="font-size:22px">점</span></p>
+      <p class="best-line" id="best-line"></p>
+      <div class="coupon" id="coupon"></div>
+      <div class="btn-row">
+        <button class="btn" type="button" id="again-btn">다시 하기</button>
+        <a class="btn ghost" href="index.html">홈페이지로</a>
+      </div>
+      <a class="btn ghost sm block" id="order-btn" href="checkout.html">꽃 편지 주문하러 가기</a>
+    </div></div>
+  </div>
+</div>
+</div></section>
+
+<section class="section white"><div class="wrap grid c2">
+  <div class="stack">
+    <h2 style="font-size:26px">점수별 가상 쿠폰</h2>
+    <table class="tier-table"><thead><tr><th scope="col">점수</th><th scope="col">쿠폰</th></tr></thead><tbody>
+      <tr><td>20점 이상</td><td>꽃말 꽃 1송이 추가 증정</td></tr>
+      <tr><td>30점 이상</td><td>택배 배송비 무료 ({won(SHIPPING)})</td></tr>
+      <tr><td>40점 이상</td><td>편지 + 꽃다발 5,000원 할인</td></tr>
+    </tbody></table>
+    <p class="muted small">수업용 가상 쿠폰이에요. 실제 결제에는 적용되지 않아요. 최고 기록은 지금 쓰는 휴대폰에만 저장돼요.</p>
+  </div>
+  <div class="stack">
+    <h2 style="font-size:26px">친구 휴대폰으로 바로 열기</h2>
+    <div class="game-qr">
+      <div id="game-qr" role="img" aria-label="꽃 편지 잡기 게임 QR 코드"></div>
+      <div class="stack" style="gap:8px;min-width:0;flex:1 1 180px"><p class="muted small">카메라로 비추면 게임이 열려요.</p><p class="url-text small" id="game-url"></p></div>
+    </div>
+  </div>
+</div></section>'''
+    pages.append(page('game.html', '꽃 편지 잡기 · 꽃말 우체국', 'game', body,
+                      desc='30초 동안 꽃 편지를 잡고 가상 쿠폰을 받아 보세요.',
+                      head_extra='<link rel="stylesheet" href="assets/css/game.css">',
+                      scripts='<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="assets/js/game.js"></script>'))
 
     # ---- 주문 / 결제
     popts = ''.join(f'''<div class="opt"><input type="radio" name="product" id="p-{p['id']}" value="{p['id']}"{' checked' if i == 0 else ''}>
