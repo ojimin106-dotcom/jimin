@@ -1,4 +1,4 @@
-// 사용법: node render.js <promo|s1|s2|s3> <출력.mp4> [미리보기 초들...]
+// 사용법: node render.js <promo|promo15|s1|s2|s3> <출력.mp4> [미리보기 초들...]
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const fs = require('fs');
@@ -6,8 +6,8 @@ const path = require('path');
 
 (async () => {
   const [v, out, ...stills] = process.argv.slice(2);
-  const tall = v !== 'promo';
-  const W = tall ? 1080 : 1920, H = tall ? 1920 : 1080, DUR = tall ? 15 : 30, FPS = 30;
+  const tall = /^s\d$/.test(v);
+  const W = tall ? 1080 : 1920, H = tall ? 1920 : 1080, DUR = (tall || v === 'promo15') ? 15 : 30, FPS = 30;
   const b = await chromium.launch();
   const page = await b.newPage({ viewport: { width: W, height: H } });
   await page.goto('file://' + path.join(__dirname, 'film.html') + '?v=' + v);

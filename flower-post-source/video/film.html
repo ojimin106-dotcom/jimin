@@ -30,9 +30,10 @@ img { display: block; }
 const IMG = '../dist/assets/img/';
 const P = new URLSearchParams(location.search);
 const V = P.get('v') || 'promo';
-const TALL = V !== 'promo';
+const TALL = /^s\d$/.test(V);
 const W = TALL ? 1080 : 1920, H = TALL ? 1920 : 1080;
-const DUR = TALL ? 15 : 30;
+const DUR = (TALL || V === 'promo15') ? 15 : 30;
+// 15초 홍보 영상: 30초 홍보 영상과 같은 장면을 시간 절반으로
 const stage = document.getElementById('stage');
 stage.style.width = W + 'px'; stage.style.height = H + 'px';
 
@@ -192,7 +193,11 @@ s3: `
 </section>`
 };
 
-stage.innerHTML = FILMS[V];
+stage.innerHTML = FILMS[V === 'promo15' ? 'promo' : V];
+if (V === 'promo15') {
+  stage.querySelectorAll('[data-scene]').forEach(el => { el.dataset.scene = String(parseFloat(el.dataset.scene) / 2); });
+  stage.querySelectorAll('[data-in]').forEach(el => { el.dataset.in = String(parseFloat(el.dataset.in) / 2); el.dataset.dur = String(parseFloat(el.dataset.dur || '0.8') * 0.6); });
+}
 const EASE = 'cubic-bezier(.2,.7,.2,1)';
 const FX = {
   up: [{ opacity: 0, transform: 'translateY(60px)' }, { opacity: 1, transform: 'none' }],

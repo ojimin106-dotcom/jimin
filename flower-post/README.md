@@ -11,7 +11,7 @@
 | 상품 | `shop.html` | `product-letter.html`, `product-mini.html`, `product-bouquet.html` |
 | 선물 가이드 | `gift.html` | `gift-lover.html`, `gift-mom.html`, `gift-friend.html` |
 | 꽃말 사전 | `flowers.html` | `flower-*.html` 11종 |
-| 홍보 영상 | `media.html` | 홍보 영상 30초, 숏폼 3편, 홈페이지 QR 코드 |
+| 홍보 영상 | `media.html` | 홍보 영상 15초(30초 긴 버전 포함), 숏폼 3편, 홈페이지 QR 코드 |
 | 쿠폰 게임 | `game.html` | 30초 꽃 편지 잡기(두더지 게임), 점수별 가상 쿠폰, 게임 QR 코드 |
 | 주문하기 | `checkout.html` | `success.html`, `fail.html` |
 
