@@ -3,6 +3,7 @@
   s1: C장조 90bpm 오르골 — 8초 장면 전환에서 베이스·화음이 더해짐
   s2: F장조 85bpm 피아노 — '변치 않는 사랑' 리시안셔스, 8.5초 전환
   s3: G장조 106bpm 플럭 — 6.8초부터 경쾌하게, 11초 주문 안내에 반짝임
+  promo30 / promo15: 홍보 영상 — 같은 곡을 장면 4개(30초는 8초씩, 15초는 4초씩)에 맞춤
 """
 import sys
 import numpy as np
@@ -12,6 +13,12 @@ from scipy.io import wavfile
 SR = 44100
 DUR = 15.0
 N = int(SR * DUR)
+
+
+def set_dur(d):
+    global DUR, N
+    DUR = d
+    N = int(SR * d)
 rng = np.random.default_rng(7)
 
 NOTE = {'C': 0, 'C#': 1, 'Db': 1, 'D': 2, 'Eb': 3, 'E': 4, 'F': 5, 'F#': 6, 'Gb': 6, 'G': 7, 'Ab': 8, 'A': 9, 'Bb': 10, 'B': 11}
@@ -219,8 +226,59 @@ def s3(path):
     finish(buf, path)
 
 
+# ------------------------------------------------------------------ 홍보 영상
+def promo(path, dur):
+    """장면 4개: 브랜드 소개 → 편지가 도착하기까지 → 받는 사람별 꽃다발 → 주문 안내
+    30초: 90bpm(한 마디 2.667초, 장면마다 3마디) / 15초: 120bpm(한 마디 2초, 장면마다 2마디)"""
+    set_dur(dur)
+    buf = np.zeros((2, N))
+    scene = dur / 4 if dur < 20 else 8.0
+    bars_per = 2 if dur < 20 else 3
+    bar = scene / bars_per
+    beat = bar / 4
+    sec = [[('C', 'maj'), ('A', 'min'), ('F', 'maj')],
+           [('F', 'maj'), ('G', 'maj'), ('E', 'min')],
+           [('A', 'min'), ('F', 'maj'), ('G', 'maj')],
+           [('C', 'maj'), ('F', 'maj'), ('C', 'maj')]]
+    prog = [c for part in sec for c in part[:bars_per]]
+    if bars_per == 2:
+        prog[-1] = ('C', 'maj')
+    for b, (r, q) in enumerate(prog):
+        part = b // bars_per
+        t0 = b * bar
+        place(buf, pad(chord(r, q, 4), bar, [0.09, 0.12, 0.15, 0.14][part]), t0)
+        # 1장면: 오르골만 / 2장면: 피아노 아르페지오 + 베이스 / 3장면: 윗선율까지 / 4장면: 반짝임 후 마무리
+        if part in (0, 3):
+            notes = chord(r, q, 5) + [chord(r, q, 6)[0]]
+            for k, idx in enumerate([0, 2, 1, 3, 2, 1, 3, 2]):
+                tt = t0 + k * beat / 2
+                if tt < dur - 1.0:
+                    place(buf, musicbox(notes[idx], 0.2 * (0.85 + 0.15 * rng.random()), 1.3), tt, 0.25)
+        if part in (1, 2):
+            notes = chord(r, q, 4) + [chord(r, q, 5)[0]]
+            for k, idx in enumerate([0, 2, 1, 2, 3, 2, 1, 2]):
+                place(buf, piano(notes[idx], 0.15 * (0.85 + 0.15 * rng.random()), 1.6), t0 + k * beat / 2, -0.15)
+        if part >= 1:
+            place(buf, bass(hz(r + '2'), bar * 0.9, 0.32), t0)
+    s3_start = 2 * scene
+    mel = ['E6', 'D6', 'C6', 'D6', 'E6', 'G6', 'A6', 'G6', 'E6', 'D6', 'E6', 'G6']
+    step = bar / 2 if bars_per == 3 else bar / 3
+    for i, nm in enumerate(mel):
+        tt = s3_start + i * step
+        if tt < 3 * scene - 0.2:
+            place(buf, musicbox(hz(nm), 0.2, 1.5), tt, -0.2)
+    sparkle(buf, 3 * scene, 'C6', 0.16)
+    place(buf, pad(chord('C', 'maj', 4), dur - 3 * scene, 0.12), 3 * scene + 0.2)
+    finish(buf, path)
+
+
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '.'
     for name, fn in (('s1', s1), ('s2', s2), ('s3', s3)):
+        set_dur(15.0)
         fn(f'{out}/{name}.wav')
         print('done', name)
+    promo(f'{out}/promo30.wav', 30.0)
+    print('done promo30')
+    promo(f'{out}/promo15.wav', 15.0)
+    print('done promo15')

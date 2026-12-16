@@ -325,7 +325,7 @@ def build():
 
 <section class="section" style="padding-top:0"><div class="wrap">
   <div class="section-head row"><div class="stack" style="gap:10px"><p class="eyebrow">PROMOTION FILM</p><h2 class="h-section">15초로 보는 꽃말 우체국</h2></div><a class="btn ghost sm" href="media.html">숏폼 · QR 보기</a></div>
-  <div class="video-frame wide"><video controls playsinline preload="metadata" poster="media/promo-15.jpg" aria-label="꽃말 우체국 홍보 영상 15초"><source src="media/promo-15.mp4" type="video/mp4"></video></div>
+  <div class="video-frame wide"><video controls playsinline preload="metadata" poster="media/promo-15.jpg" aria-label="꽃말 우체국 홍보 영상 15초"><source src="media/promo-15.mp4?v=2" type="video/mp4"></video></div>
 </div></section>
 
 <section class="section white"><div class="wrap">
@@ -530,9 +530,9 @@ def build():
 <section class="section"><div class="wrap">
   <div class="section-head"><p class="eyebrow">PROMOTION FILM</p><h2 class="h-section">홈페이지 홍보 영상</h2></div>
   <div class="video-frame wide">
-    <video controls playsinline preload="metadata" poster="media/promo-15.jpg" aria-label="꽃말 우체국 홍보 영상 15초"><source src="media/promo-15.mp4" type="video/mp4"></video>
+    <video controls playsinline preload="metadata" poster="media/promo-15.jpg" aria-label="꽃말 우체국 홍보 영상 15초"><source src="media/promo-15.mp4?v=2" type="video/mp4"></video>
   </div>
-  <p class="muted small" style="margin-top:12px">15초 · 모션 그래픽 · 소리 없음 · <a href="media/promo.mp4">30초 긴 버전 보기</a></p>
+  <p class="muted small" style="margin-top:12px">15초 · 모션 그래픽 · 배경음악 · <a href="media/promo.mp4?v=2">30초 긴 버전 보기</a></p>
 </div></section>
 <section class="section white"><div class="wrap">
   <div class="section-head"><p class="eyebrow">SHORTS</p><h2 class="h-section">숏폼 3편</h2><p class="lead">인스타그램 릴스 · 유튜브 쇼츠용 세로 영상이에요.</p></div>
